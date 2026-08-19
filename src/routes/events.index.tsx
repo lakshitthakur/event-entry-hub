@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { listEvents } from "@/lib/events.functions";
 import { CATEGORIES } from "@/lib/format";
 
-type EventSearch = { category?: string; city?: string };
+type EventSearch = { category?: string | undefined; city?: string | undefined };
 
 const eventsQuery = (search: EventSearch) =>
   queryOptions({
