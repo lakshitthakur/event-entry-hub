@@ -14,7 +14,98 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      events: {
+        Row: {
+          category: string
+          city: string
+          created_at: string
+          description: string | null
+          featured: boolean
+          from_price: number
+          id: string
+          image_url: string | null
+          slug: string
+          starts_at: string
+          status: string
+          subtitle: string | null
+          title: string
+          venue: string
+        }
+        Insert: {
+          category: string
+          city: string
+          created_at?: string
+          description?: string | null
+          featured?: boolean
+          from_price?: number
+          id?: string
+          image_url?: string | null
+          slug: string
+          starts_at: string
+          status?: string
+          subtitle?: string | null
+          title: string
+          venue: string
+        }
+        Update: {
+          category?: string
+          city?: string
+          created_at?: string
+          description?: string | null
+          featured?: boolean
+          from_price?: number
+          id?: string
+          image_url?: string | null
+          slug?: string
+          starts_at?: string
+          status?: string
+          subtitle?: string | null
+          title?: string
+          venue?: string
+        }
+        Relationships: []
+      }
+      ticket_types: {
+        Row: {
+          available: number
+          created_at: string
+          description: string | null
+          event_id: string
+          id: string
+          name: string
+          price: number
+          sort_order: number
+        }
+        Insert: {
+          available?: number
+          created_at?: string
+          description?: string | null
+          event_id: string
+          id?: string
+          name: string
+          price: number
+          sort_order?: number
+        }
+        Update: {
+          available?: number
+          created_at?: string
+          description?: string | null
+          event_id?: string
+          id?: string
+          name?: string
+          price?: number
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_types_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
