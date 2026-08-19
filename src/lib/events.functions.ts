@@ -39,7 +39,13 @@ export type EventSummary = {
 };
 
 export const listEvents = createServerFn({ method: "GET" })
-  .inputValidator((input: { category?: string; city?: string; search?: string } | undefined) => input ?? {})
+  .inputValidator(
+    (
+      input:
+        | { category?: string | undefined; city?: string | undefined; search?: string | undefined }
+        | undefined,
+    ) => input ?? {},
+  )
   .handler(async ({ data }) => {
     const supabase = publicClient();
     let query = supabase.from("events").select(EVENT_COLUMNS).order("starts_at", { ascending: true });
