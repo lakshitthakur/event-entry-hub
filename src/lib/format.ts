@@ -1,9 +1,12 @@
+const TZ = "Australia/Sydney";
+
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-AU", {
     weekday: "short",
     day: "numeric",
     month: "short",
     year: "numeric",
+    timeZone: TZ,
   });
 }
 
@@ -11,6 +14,7 @@ export function formatTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-AU", {
     hour: "numeric",
     minute: "2-digit",
+    timeZone: TZ,
   });
 }
 
